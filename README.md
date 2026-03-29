@@ -1,36 +1,57 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 家和玻璃 MVP
 
-## Getting Started
+这是一个面向家庭住宅玻璃公司的中文演示应用，用来测试软件是否能帮助提升询盘转化和销售跟进效率。
 
-First, run the development server:
+## 功能
+
+- 官网落地页：展示窗户更换、淋浴房玻璃、玻璃栏杆、玻璃维修等服务
+- 在线报价表单：收集服务类型、尺寸、地址、电话、邮箱、现场照片
+- 管理后台：查看全部线索并更新阶段
+- 阶段管理：`New`、`Contacted`、`Quoted`、`Won`、`Lost`
+- 示例数据：首次启动会自动写入几条演示线索
+- 本地文件上传：图片会保存到 `public/uploads`
+- 简单存储：使用 SQLite，本地数据库文件位于 `storage/glasslead.db`
+
+## 本地启动
+
+1. 安装依赖：
+
+```bash
+npm install
+```
+
+2. 启动开发环境：
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+3. 打开浏览器访问：
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+- 官网首页：[http://localhost:3000](http://localhost:3000)
+- 管理后台：[http://localhost:3000/admin](http://localhost:3000/admin)
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## 演示数据说明
 
-## Learn More
+- 应用首次读取数据库时，会自动创建 `storage/glasslead.db`
+- 如果数据库为空，会自动写入几条示例询盘数据
+- 新提交的报价请求也会写入同一个 SQLite 数据库
+- 上传的现场图片会保存在 `public/uploads`
 
-To learn more about Next.js, take a look at the following resources:
+## 重置演示环境
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+如果想清空数据重新演示，可以删除以下内容后重新启动：
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```bash
+rm -f storage/glasslead.db
+rm -f public/uploads/*
+touch public/uploads/.gitkeep
+touch storage/.gitkeep
+```
 
-## Deploy on Vercel
+## 技术栈
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Next.js App Router
+- TypeScript
+- SQLite + `better-sqlite3`
+- Tailwind CSS
